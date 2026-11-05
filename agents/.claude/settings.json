@@ -25,11 +25,7 @@
   "autoCompactEnabled": false,
   "skipAutoPermissionPrompt": true,
   "autoMode": {
-    "soft_deny": [
-      "$defaults",
-      "Bash(rm:releases/*)",
-      "Bash(git push:main)"
-    ]
+    "soft_deny": ["$defaults", "Bash(rm:releases/*)", "Bash(git push:main)"]
   },
   "voiceEnabled": true,
   "autoUpdatesChannel": "stable"

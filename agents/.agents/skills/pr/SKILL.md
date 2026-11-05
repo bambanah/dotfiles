@@ -11,18 +11,17 @@ Find this repo's PR template - `.github/PULL_REQUEST_TEMPLATE.md`, `.github/PULL
 
 ## 2. Read the change
 
-Diff the branch against its merge-base with the base branch, and read its commit titles. The diff is the source of the description; the conversation supplies only what the diff cannot show - reasons, rejected approaches, manual testing. Harvest ticket IDs from the branch name and commit titles.
+Diff the branch against its merge-base with the base branch, and read its commit titles. The diff is the source of the description; the conversation supplies only what the diff cannot show. Harvest ticket IDs from the branch name and commit titles.
 
 ## 3. Write the body to a scratch file
 
 Reproduce the template **verbatim**: every heading in its original order, wording, and level; every checkbox item with its original text. Drop the HTML comments - they are instructions to you, and you have followed them.
 
-Fill it **terse**:
+Fill it **minimal**: the fewest words that orient a reviewer before they open the diff. The diff is the source of truth; the description is its headline.
 
-- Bullets, one line each. Say what changed, plus the why when the why isn't visible in the diff
-- A handful of bullets for a typical branch; a long branch earns more bullets, never paragraphs
+- One bullet per change a reviewer would name, one line each, in the repo's own words: "Bump GC and ANZTCT superset to `tenancy-v6.10.3` and image `0.9.3`". Previous versions, file lists, mechanisms and effects are all in the diff, so the bullet stops at the change itself
+- A why earns its own bullet only when a reviewer would otherwise block on it and cannot answer it from the diff: a non-obvious constraint, a rejected approach, manual testing
 - Tick each checkbox from evidence in the diff (touched endpoints, envars, tests). An item you cannot settle from the diff goes to the user.
-- Infrastructure-as-code changes go tersest of all. The reader knows the repo, so name what changed in the repo's own words - module, path, version, dependency - and stop: "Bump ANZTCT auth0 module to `tenancy-v5.11.6`", never a sentence explaining what that module does
 - A section the diff and conversation cannot fill - screenshots, ticket links - keeps its heading and carries a bare `-`, and you name it when you report
 
 ## 4. Open it

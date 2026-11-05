@@ -15,3 +15,4 @@
 - When a solution seems to warrant more - an extra layer, a hook for later, a case nobody asked for - that is a question about whether the requirements should expand. Put the question to the user; building it is not an answer.
 - Weigh technical decisions on quality, simplicity, robustness, scalability, and long-term maintainability. Development cost is a minor factor.
 - Change auto-generated files only through their generator: edit the source or template, then regenerate.
+- Pin dependencies to exact versions in manifests such as `package.json` and `pyproject.toml` (`"zod": "3.23.8"`, `"httpx==0.27.2"`), including entries a package manager writes for you.
