@@ -14,9 +14,10 @@
     "command": "bash $HOME/.claude/statusline-command.sh"
   },
   "effortLevel": "medium",
+  "autoUpdatesChannel": "stable",
   "tui": "default",
   "voice": {
-    "enabled": true,
+    "enabled": false,
     "mode": "hold"
   },
   "autoMemoryEnabled": false,
@@ -26,7 +27,5 @@
   "skipAutoPermissionPrompt": true,
   "autoMode": {
     "soft_deny": ["$defaults", "Bash(rm:releases/*)", "Bash(git push:main)"]
-  },
-  "voiceEnabled": true,
-  "autoUpdatesChannel": "stable"
+  }
 }
