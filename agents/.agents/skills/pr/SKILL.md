@@ -1,32 +1,159 @@
 ---
 name: pr
-description: Use when the user asks you to create or update a PR.
+description: "Use when writing a PR body."
+metadata:
+  credits:
+    skill: show-me
+    author: Dex Horthy
+    organisation: Humanlayer
+    url: "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md"
 ---
 
-# PR
+## Template
 
-## 1. Read the template
+Find the repo's PR template: `.github/PULL_REQUEST_TEMPLATE.md`, `.github/PULL_REQUEST_TEMPLATE/`, `docs/`, or the repo root. If there are several, ask the user which one. If there is none, the body is a single `## Summary` section.
 
-Find this repo's PR template - `.github/PULL_REQUEST_TEMPLATE.md`, `.github/PULL_REQUEST_TEMPLATE/`, `docs/`, or the repo root - and read it. Several templates: ask which. No template: the body is a `## Description` heading over the change bullets.
+Reproduce the template's headings and checkbox items verbatim, in their original order and wording. Drop its HTML comments once you have followed them. Fill each section with the guidance below that matches its purpose:
 
-## 2. Read the change
+- A section describing the change follows **Summary**.
+- A section on testing or verification follows **Evidence**.
+- A section on risk, rollout, or impact follows **Merge Danger**.
 
-Read the branch's commit titles and diff it against its merge-base with the base branch. Harvest ticket IDs from the branch name and commit titles.
+A section none of these fit follows the template's own prompt. Tick each checkbox from evidence in the diff. A section or checkbox the diff and conversation cannot settle keeps its heading with a bare `-`, and you name it to the user.
 
-## 3. Write the body to a scratch file
+## Sections
 
-Reproduce the template **verbatim**: every heading in its original order, wording, and level; every checkbox item with its original text. Drop the HTML comments - they are instructions to you, and you have followed them.
+Skip all preambles and keep prose brief. Use the user's domain language from `GLOSSARY.md`.
 
-End the body on its own content, with no "Generated with Claude Code" footer.
+### Summary
 
-Write the description as a **release note**: what changed, in words a product manager would follow, with the diff left to carry the how.
+Pick the smallest view that makes the key point clear.
 
-- Usually one to three bullets, one line each, each naming an outcome: what a user, or a developer working in the repo, can now do or will notice. "Add UI to create/edit value mappings on a pipeline"; "Bump GC and ANZTCT superset to `tenancy-v6.10.3`"
-- Name things by their product name, the way the ticket does; code identifiers, files, libraries and mechanisms stay in the diff
-- A why earns one plain-sentence bullet only when a reviewer would otherwise block on it: a non-obvious constraint, manual testing
-- Tick each checkbox from evidence in the diff (touched endpoints, envars, tests). An item you cannot settle from the diff goes to the user.
-- A section the diff and conversation cannot fill - screenshots, ticket links - keeps its heading and carries a bare `-`, and you name it when you report
+- Show logic or an algorithm as pseudocode:
 
-## 4. Open it
+```text
+on(save)
+  if content is unchanged
+    return cached result
+  write new content
+  return fresh result
+```
 
-Show the user the title and body and ask for approval to push. Once they approve, push the branch, then `gh pr create --base <base> --title <title> --body-file <scratch file>`. Title follows the convention of the branch's commit titles. Report the URL, plus every section left bare and every checkbox the user must settle.
+- Show runtime control flow as a call tree:
+
+```text
+submitForm
+  createSession
+    persistPrompt
+    launchAgent
+  navigateToSession
+```
+
+- Show UI structure as a component tree, including state and module boundaries that matter:
+
+```text
+<SessionPage> (apps/example/src/routes/session.tsx)
+  useSessionEvents()
+  <SessionToolbar>
+    <RunSkillButton> (packages/ui)
+```
+
+- Show file responsibility or a broad refactor as a shallow file tree:
+
+```text
+src/
+├── commands/       # parses user actions
+├── sessions/       # owns session state
+└── transport/      # sends API requests
+```
+
+- Show component interaction, control flow, or data flow with Mermaid:
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant UI
+    participant Daemon
+    User->>UI: choose command
+    UI->>Daemon: send expanded prompt
+    Daemon-->>UI: stream result
+```
+
+- Use `diff` when the point is what changes and the surrounding shape already exists. Match the diff shape to the topic.
+
+For a component change:
+
+```diff
+ <SessionPage>
+   useSessionEvents()
+   <SessionToolbar>
++    <RunSkillButton />
+   <SessionTimeline>
++    <SkillResultCard />
+```
+
+For a file-layout change:
+
+```diff
+ src/
+ ├── commands/
++│   └── show-me.ts       # expands the slash command
+ ├── sessions/
+-└── transport.ts
++└── transport/
++    ├── client.ts
++    └── stream.ts
+```
+
+For a call-tree or call-stack change:
+
+```diff
+ submitForm
+   createSession
+     persistPrompt
++    expandSkillMention
+     launchAgent
+-  navigateToSession
++  navigateToSession
++    subscribeToEvents
+```
+
+For a state or control-flow change:
+
+```diff
+ on(save)
+-  write content
++  if content is unchanged
++    return cached result
++  write new content
++  invalidate cache
+```
+
+- Show the whole block when most of it is new, when omitted context would hide ownership or order, or when the user needs a copyable target shape:
+
+```ts
+function expandSkill(command: string): string {
+  const skillName = command.slice(1);
+  return `use the ${skillName} skill`;
+}
+```
+
+#### Guidance
+
+Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the user's current question or the options to resolve the current discussion point.
+
+You may use one of these, you may use several, it is unlikely you will use all of them. Use your judgement and don't overwhelm the user.
+
+### Evidence
+
+Concrete evidence that the change works. Show a before and after.
+
+Screenshots are S-tier - when the environment is set up for it and the change is visual.
+
+Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
+
+### Merge Danger
+
+Describe whether it's a one-way or two-way door. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.
+
+The blast radius is the potential impact or scope of the changes introduced by this PR. Consider all possibilities. Examples are layout shift, breakages for consumers, mobile responsiveness, etc.

@@ -33,13 +33,11 @@ created: YYYY-MM-DD
 
 ## Context
 
-<what a cold-start agent needs before step one: the files and directories in play with their paths, the
-commands to run things, the state of the work when the plan was written, the constraints the user stated.>
+<what a cold-start agent needs before step one: the files and directories in play with their paths, the commands to run things, the state of the work when the plan was written, the constraints the user stated.>
 
 ## Decisions
 
-<the choices already settled, each with its reasoning, and the alternatives ruled out with why -
-so a later agent extends the plan instead of re-litigating it>
+<the choices already settled, each with its reasoning, and the alternatives ruled out with why - so a later agent extends the plan instead of re-litigating it>
 
 ## Steps
 
